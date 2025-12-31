@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllServices, getCompaniesForService } from '../lib/data';
+import { getPageSeo } from '../lib/seo';
+
+const seo = getPageSeo('/services/');
+const services = getAllServices();
+---
+
+<BaseLayout {...seo}>
+  <section class="section">
+    <div class="container-custom">
+      <h1 class="text-center mb-8">Plumbing Services in Seattle</h1>
+      <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+        Browse common plumbing services and find companies that offer them. 
+        Click on a company name to view their full profile.
+      </p>
+
+      <div class="space-y-8">
+        {services.map((service) => {
+          const companies = getCompaniesForService(service);
+          return (
+            <div class="card">
+              <h2 class="text-xl font-semibold mb-4">{service}</h2>
+              <div class="flex flex-wrap gap-2">
+                {companies.map((company) => (
+                  <a
+                    href={`/companies/${company.slug}/`}
+                    class="inline-flex items-center px-3 py-1 bg-primary-50 text-primary-700 rounded-full hover:bg-primary-100 transition-colors text-sm"
+                  >
+                    {company.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CompanyCard from '../../components/CompanyCard.astro';
+import { getCompanies } from '../../lib/data';
+import { getPageSeo, generateItemListJsonLd } from '../../lib/seo';
+
+const seo = getPageSeo('/companies/');
+const companies = getCompanies();
+const jsonLd = generateItemListJsonLd(companies);
+---
+
+<BaseLayout {...seo} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="container-custom">
+      <h1 class="text-center mb-8">Seattle Plumbing Companies</h1>
+      <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+        Browse our complete directory of trusted plumbing companies serving the Seattle area. 
+        Companies are listed in our recommended order based on quality, reliability, and customer feedback.
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {companies.map((company, index) => (
+          <CompanyCard company={company} showRank={true} rank={index + 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

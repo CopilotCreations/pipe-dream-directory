@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageSeo } from '../lib/seo';
+
+const seo = getPageSeo('/about/');
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@seattleplumbingdirectory.com';
+---
+
+<BaseLayout {...seo}>
+  <section class="section">
+    <div class="container-custom max-w-3xl">
+      <h1 class="text-center mb-8">About This Directory</h1>
+      
+      <div class="prose prose-lg mx-auto">
+        <div class="card mb-8">
+          <h2 class="text-2xl font-semibold mb-4">Our Mission</h2>
+          <p class="text-gray-700 leading-relaxed">
+            This site is a directory of Seattle plumbing companies. Our goal is to help residents 
+            find trusted, reliable plumbers in their area. All information is crowd-sourced and 
+            curated by the site owner to ensure accuracy and relevance.
+          </p>
+        </div>
+
+        <div class="card mb-8">
+          <h2 class="text-2xl font-semibold mb-4">How We Rank Companies</h2>
+          <p class="text-gray-700 leading-relaxed">
+            Companies are listed in our recommended order based on a combination of factors including 
+            quality of service, reliability, customer feedback, and overall reputation in the Seattle 
+            community. This ranking is manually curated and updated regularly.
+          </p>
+        </div>
+
+        <div class="card mb-8">
+          <h2 class="text-2xl font-semibold mb-4">How to Suggest an Update</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            We want to keep our directory accurate and up-to-date. If you have corrections, 
+            suggestions, or would like to add a new company to our directory, please contact us.
+          </p>
+          <p class="text-gray-700">
+            Email us at: 
+            <a href={`mailto:${contactEmail}`} class="text-primary-600 hover:text-primary-700 font-medium">
+              {contactEmail}
+            </a>
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="text-2xl font-semibold mb-4">Disclaimer</h2>
+          <p class="text-gray-700 leading-relaxed">
+            This directory is provided for informational purposes only. We do not guarantee the 
+            quality of work, pricing, or availability of any listed company. Always do your own 
+            research and verify licensing and insurance before hiring any contractor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

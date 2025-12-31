@@ -1,0 +1,104 @@
+---
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/companies/', label: 'Companies' },
+  { href: '/services/', label: 'Services' },
+  { href: '/about/', label: 'About' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/testimonials/', label: 'Testimonials' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/service-area/', label: 'Service Area' },
+];
+
+const siteName = import.meta.env.PUBLIC_SITE_NAME || 'Seattle Plumbing Directory';
+---
+
+<nav class="bg-white shadow-sm sticky top-0 z-50">
+  <div class="container-custom">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="font-bold text-xl text-primary-700">
+        {siteName}
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-6">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'text-gray-600 hover:text-primary-600 transition-colors py-1',
+              currentPath === link.href && 'nav-active',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        type="button"
+        class="md:hidden p-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-gray-100"
+        id="mobile-menu-button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+            id="menu-icon-open"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+            id="menu-icon-close"
+            class="hidden"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="md:hidden hidden" id="mobile-menu">
+      <div class="px-2 pt-2 pb-4 space-y-1 border-t">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'block px-3 py-2 rounded-md text-gray-600 hover:text-primary-600 hover:bg-gray-50',
+              currentPath === link.href && 'nav-active bg-primary-50',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  menuButton?.addEventListener('click', () => {
+    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', (!isExpanded).toString());
+    mobileMenu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>

@@ -1,0 +1,252 @@
+[
+  {
+    "slug": "emerald-city-plumbing",
+    "name": "Emerald City Plumbing",
+    "phone": "+12065551001",
+    "websiteUrl": "https://emeraldcityplumbing.example.com",
+    "address": {
+      "street": "123 Pike Street",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98101"
+    },
+    "neighborhood": "Downtown",
+    "hours": "Mon–Fri 7am–7pm, Sat 8am–5pm, Sun 9am–3pm",
+    "servicesOffered": [
+      "Emergency Repairs",
+      "Drain Cleaning",
+      "Water Heater Installation",
+      "Pipe Repair",
+      "Sewer Line Services",
+      "Garbage Disposal Repair"
+    ],
+    "pricingNotes": "Free estimates for major jobs. Service call fee of $89 applies to all visits.",
+    "license": "EMERALD*123AB",
+    "bonded": true,
+    "insured": true,
+    "rating": 4.8,
+    "reviewCount": 342,
+    "description": "Emerald City Plumbing has been serving the Seattle area for over 25 years. Our team of licensed professionals provides comprehensive plumbing services from emergency repairs to complete installations. We pride ourselves on transparent pricing, reliable service, and treating every home like our own.",
+    "galleryImages": [
+      {
+        "src": "/assets/companies/emerald-city-plumbing/van-1.jpg",
+        "alt": "Emerald City Plumbing service van parked in front of a Seattle home"
+      },
+      {
+        "src": "/assets/companies/emerald-city-plumbing/team-1.jpg",
+        "alt": "The Emerald City Plumbing team standing together"
+      }
+    ],
+    "testimonials": [
+      {
+        "author": "J. Kim, Queen Anne",
+        "text": "Fantastic service! They came out same-day for our burst pipe emergency and had everything fixed within hours. Professional, clean, and fairly priced. Highly recommend!"
+      },
+      {
+        "author": "M. Rodriguez, Capitol Hill",
+        "text": "We've used Emerald City for all our plumbing needs for the past five years. Always reliable, always professional. They installed our new water heater and it's been working perfectly."
+      }
+    ]
+  },
+  {
+    "slug": "puget-sound-pipeworks",
+    "name": "Puget Sound Pipeworks",
+    "phone": "+12065551002",
+    "websiteUrl": "https://pugetsoundpipeworks.example.com",
+    "address": {
+      "street": "456 Ballard Avenue NW",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98107"
+    },
+    "neighborhood": "Ballard",
+    "hours": "Mon–Fri 8am–6pm, Sat 9am–4pm",
+    "servicesOffered": [
+      "Residential Plumbing",
+      "Commercial Plumbing",
+      "Leak Detection",
+      "Bathroom Remodeling",
+      "Kitchen Plumbing",
+      "Sump Pump Installation"
+    ],
+    "pricingNotes": "Upfront pricing with no hidden fees. Senior and military discounts available.",
+    "license": "PUGETSP*456CD",
+    "bonded": true,
+    "insured": true,
+    "rating": 4.9,
+    "reviewCount": 218,
+    "description": "Puget Sound Pipeworks is a family-owned plumbing company specializing in both residential and commercial services throughout the Seattle metro area. Founded in 2008, we've built our reputation on quality workmanship, honest communication, and exceptional customer care. Our certified technicians are equipped to handle everything from minor repairs to major installations.",
+    "galleryImages": [
+      {
+        "src": "/assets/companies/puget-sound-pipeworks/repair-1.jpg",
+        "alt": "Puget Sound Pipeworks technician performing a repair"
+      }
+    ],
+    "testimonials": [
+      {
+        "author": "S. Chen, Ballard",
+        "text": "These guys are the best! They remodeled our entire bathroom plumbing and the results exceeded our expectations. On time, on budget, and the quality is outstanding."
+      }
+    ]
+  },
+  {
+    "slug": "ballard-plumbing-pros",
+    "name": "Ballard Plumbing Pros",
+    "phone": "+12065551003",
+    "websiteUrl": "https://ballardplumbingpros.example.com",
+    "address": {
+      "street": "789 NW Market Street",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98117"
+    },
+    "neighborhood": "Ballard",
+    "hours": "24/7 Emergency Service",
+    "servicesOffered": [
+      "24/7 Emergency Service",
+      "Toilet Repair",
+      "Faucet Installation",
+      "Water Line Repair",
+      "Drain Cleaning",
+      "Tankless Water Heaters"
+    ],
+    "license": "BALLARD*789EF",
+    "bonded": true,
+    "insured": true,
+    "rating": 4.7,
+    "reviewCount": 156,
+    "description": "Ballard Plumbing Pros offers round-the-clock plumbing services to the Seattle community. Our team is available 24/7 because plumbing emergencies don't wait for business hours. We specialize in fast response times and efficient repairs to minimize disruption to your home or business.",
+    "galleryImages": [],
+    "testimonials": [
+      {
+        "author": "T. Nguyen, Greenwood",
+        "text": "Called at 2am for a flooding basement and they were there in under an hour. Saved our home from serious water damage. Can't thank them enough for their quick response."
+      },
+      {
+        "author": "L. Johnson, Crown Hill",
+        "text": "Great experience installing our new tankless water heater. The technician explained everything clearly and the work was done professionally."
+      }
+    ]
+  },
+  {
+    "slug": "capitol-hill-drains",
+    "name": "Capitol Hill Drains & Plumbing",
+    "phone": "+12065551004",
+    "websiteUrl": "https://capitolhilldrains.example.com",
+    "address": {
+      "street": "321 Broadway E",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98102"
+    },
+    "neighborhood": "Capitol Hill",
+    "hours": "Mon–Fri 7am–8pm, Sat–Sun 8am–6pm",
+    "servicesOffered": [
+      "Drain Cleaning",
+      "Sewer Inspection",
+      "Hydro Jetting",
+      "Root Removal",
+      "Trenchless Repair",
+      "Video Camera Inspection"
+    ],
+    "pricingNotes": "Free camera inspections with any drain cleaning service.",
+    "license": "CAPHILL*321GH",
+    "bonded": true,
+    "insured": true,
+    "rating": 4.6,
+    "reviewCount": 189,
+    "description": "Capitol Hill Drains & Plumbing specializes in drain and sewer services using the latest technology. Our state-of-the-art equipment including video cameras and hydro jetting systems allows us to diagnose and fix problems quickly without unnecessary digging. We serve all Seattle neighborhoods with a focus on long-term solutions.",
+    "galleryImages": [
+      {
+        "src": "/assets/companies/capitol-hill-drains/equipment-1.jpg",
+        "alt": "Modern hydro jetting equipment used by Capitol Hill Drains"
+      }
+    ],
+    "testimonials": [
+      {
+        "author": "R. Patel, Madison Park",
+        "text": "They used a camera to find tree roots blocking our sewer line and cleared it with hydro jetting. Problem solved without tearing up our yard. Very impressed with their technology."
+      }
+    ]
+  },
+  {
+    "slug": "fremont-faucet-fix",
+    "name": "Fremont Faucet & Fixture",
+    "phone": "+12065551005",
+    "websiteUrl": "https://fremontfaucetfix.example.com",
+    "address": {
+      "street": "555 N 36th Street",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98103"
+    },
+    "neighborhood": "Fremont",
+    "hours": "Mon–Sat 8am–5pm",
+    "servicesOffered": [
+      "Faucet Repair",
+      "Faucet Installation",
+      "Fixture Upgrades",
+      "Shower Installation",
+      "Bathtub Plumbing",
+      "Outdoor Faucets"
+    ],
+    "license": "FREMONT*555IJ",
+    "bonded": false,
+    "insured": true,
+    "description": "Fremont Faucet & Fixture specializes in faucets, fixtures, and finishing touches for your bathroom and kitchen. Whether you need a simple repair or a complete fixture upgrade, our skilled technicians deliver precise, beautiful work. We carry a wide selection of quality fixtures and can match any style.",
+    "galleryImages": [
+      {
+        "src": "/assets/companies/fremont-faucet-fix/faucet-1.jpg",
+        "alt": "Beautiful chrome faucet installation by Fremont Faucet"
+      },
+      {
+        "src": "/assets/companies/fremont-faucet-fix/bathroom-1.jpg",
+        "alt": "Modern bathroom fixtures installed by Fremont Faucet"
+      }
+    ],
+    "testimonials": []
+  },
+  {
+    "slug": "queen-anne-plumbers",
+    "name": "Queen Anne Plumbers",
+    "phone": "+12065551006",
+    "websiteUrl": "https://queenanneplumbers.example.com",
+    "address": {
+      "street": "888 Queen Anne Ave N",
+      "city": "Seattle",
+      "state": "WA",
+      "zip": "98109"
+    },
+    "neighborhood": "Queen Anne",
+    "hours": "Mon–Fri 7:30am–5:30pm",
+    "servicesOffered": [
+      "Residential Plumbing",
+      "Pipe Replacement",
+      "Water Heater Repair",
+      "Gas Line Services",
+      "Backflow Prevention",
+      "Water Filtration"
+    ],
+    "pricingNotes": "Competitive rates with financing options available for larger projects.",
+    "license": "QUEENANN*888KL",
+    "bonded": true,
+    "insured": true,
+    "description": "Queen Anne Plumbers provides comprehensive residential plumbing services to the Queen Anne neighborhood and surrounding areas. Our experienced team handles everything from routine maintenance to complex pipe replacements. We take pride in our attention to detail and commitment to customer satisfaction that has made us a trusted name in the community for over 15 years.",
+    "galleryImages": [
+      {
+        "src": "/assets/companies/queen-anne-plumbers/work-1.jpg",
+        "alt": "Queen Anne Plumbers technician at work"
+      }
+    ],
+    "testimonials": [
+      {
+        "author": "A. Martinez, Lower Queen Anne",
+        "text": "Replaced all the old galvanized pipes in our 1920s home. Excellent work, fair price, and they cleaned up perfectly afterwards. Our water pressure is amazing now!"
+      },
+      {
+        "author": "C. Thompson, Magnolia",
+        "text": "Trustworthy and reliable. They've been our go-to plumber for years. Always honest about what needs to be done and what can wait."
+      }
+    ]
+  }
+]

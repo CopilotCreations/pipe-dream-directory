@@ -1,0 +1,71 @@
+---
+import type { Company } from '../lib/schema';
+
+interface Props {
+  company: Company;
+  showRank?: boolean;
+  rank?: number;
+}
+
+const { company, showRank = false, rank } = Astro.props;
+---
+
+<article class="card">
+  <div class="flex flex-col h-full">
+    {showRank && rank && (
+      <div class="mb-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-100 text-primary-700 font-bold text-sm">
+          #{rank}
+        </span>
+      </div>
+    )}
+    
+    <h3 class="text-xl font-semibold text-gray-900 mb-2">
+      <a href={`/companies/${company.slug}/`} class="hover:text-primary-600 transition-colors">
+        {company.name}
+      </a>
+    </h3>
+    
+    <p class="text-gray-600 text-sm mb-3">{company.neighborhood}, Seattle</p>
+    
+    {company.rating !== undefined && company.reviewCount !== undefined && (
+      <div class="flex items-center gap-1 mb-3">
+        <span class="text-yellow-500">★</span>
+        <span class="font-medium">{company.rating.toFixed(1)}</span>
+        <span class="text-gray-500 text-sm">({company.reviewCount} reviews)</span>
+      </div>
+    )}
+    
+    <div class="mb-4">
+      <p class="text-sm text-gray-600 mb-1">
+        <span class="font-medium">Phone:</span> {company.phone}
+      </p>
+      <p class="text-sm text-gray-600">
+        <span class="font-medium">Hours:</span> {company.hours}
+      </p>
+    </div>
+    
+    <div class="mb-4 flex-grow">
+      <p class="text-sm font-medium text-gray-700 mb-2">Services:</p>
+      <div class="flex flex-wrap gap-1">
+        {company.servicesOffered.slice(0, 5).map((service) => (
+          <span class="inline-block px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded">
+            {service}
+          </span>
+        ))}
+        {company.servicesOffered.length > 5 && (
+          <span class="inline-block px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded">
+            +{company.servicesOffered.length - 5} more
+          </span>
+        )}
+      </div>
+    </div>
+    
+    <a
+      href={`/companies/${company.slug}/`}
+      class="btn-primary w-full text-center"
+    >
+      View Profile
+    </a>
+  </div>
+</article>

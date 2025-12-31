@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCompanies } from '../lib/data';
+import { getPageSeo } from '../lib/seo';
+import { getOptimizedImage } from '../lib/images';
+
+const seo = getPageSeo('/gallery/');
+const companies = getCompanies();
+---
+
+<BaseLayout {...seo}>
+  <section class="section">
+    <div class="container-custom">
+      <h1 class="text-center mb-8">Company Galleries</h1>
+      <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+        Browse photo galleries from Seattle plumbing companies. Click on a company to see more photos.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {companies.map((company) => {
+          const hasImages = company.galleryImages.length > 0;
+          const thumbnail = hasImages ? getOptimizedImage(company.galleryImages[0].src) : null;
+          
+          return (
+            <a
+              href={`/companies/${company.slug}/#gallery`}
+              class="card group hover:border-primary-500 border-2 border-transparent transition-all"
+            >
+              <div class="aspect-video rounded-lg overflow-hidden bg-gray-200 mb-4">
+                {thumbnail ? (
+                  <img
+                    src={thumbnail.src}
+                    srcset={thumbnail.srcset}
+                    sizes={thumbnail.sizes}
+                    alt={company.galleryImages[0].alt}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                ) : (
+                  <div class="w-full h-full flex items-center justify-center text-gray-400">
+                    <span class="text-sm">No photos available</span>
+                  </div>
+                )}
+              </div>
+              <h3 class="font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">
+                {company.name}
+              </h3>
+              <p class="text-sm text-gray-500">
+                {hasImages ? `${company.galleryImages.length} photo${company.galleryImages.length === 1 ? '' : 's'}` : 'No photos available'}
+              </p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

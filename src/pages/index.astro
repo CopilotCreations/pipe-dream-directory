@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CompanyCard from '../components/CompanyCard.astro';
+import { getCompanies } from '../lib/data';
+import { getPageSeo, generateWebsiteJsonLd } from '../lib/seo';
+
+const seo = getPageSeo('/');
+const jsonLd = generateWebsiteJsonLd();
+const companies = getCompanies().slice(0, 6);
+---
+
+<BaseLayout {...seo} jsonLd={jsonLd}>
+  <!-- Hero Section -->
+  <section class="bg-primary-700 text-white py-16 md:py-24">
+    <div class="container-custom text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6">
+        Top Plumbing Companies in Seattle
+      </h1>
+      <p class="text-xl md:text-2xl text-primary-100 mb-8 max-w-2xl mx-auto">
+        Find trusted, licensed plumbers in your neighborhood. Compare services, read reviews, and get the help you need.
+      </p>
+      <a href="/companies/" class="btn bg-white text-primary-700 hover:bg-primary-50 text-lg px-8 py-3">
+        View All Companies
+      </a>
+    </div>
+  </section>
+
+  <!-- Top Companies Preview -->
+  <section class="section bg-gray-50">
+    <div class="container-custom">
+      <h2 class="text-3xl font-bold text-center mb-8">Featured Plumbing Companies</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {companies.map((company, index) => (
+          <CompanyCard company={company} showRank={true} rank={index + 1} />
+        ))}
+      </div>
+      <div class="text-center mt-10">
+        <a href="/companies/" class="btn-primary text-lg px-8 py-3">
+          View All Companies
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Links Section -->
+  <section class="section">
+    <div class="container-custom">
+      <h2 class="text-3xl font-bold text-center mb-8">Quick Links</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="/services/" class="card text-center hover:border-primary-500 border-2 border-transparent">
+          <span class="text-3xl mb-2">🔧</span>
+          <h3 class="font-semibold">Services</h3>
+          <p class="text-sm text-gray-600">Browse by service type</p>
+        </a>
+        <a href="/gallery/" class="card text-center hover:border-primary-500 border-2 border-transparent">
+          <span class="text-3xl mb-2">📷</span>
+          <h3 class="font-semibold">Gallery</h3>
+          <p class="text-sm text-gray-600">See work examples</p>
+        </a>
+        <a href="/testimonials/" class="card text-center hover:border-primary-500 border-2 border-transparent">
+          <span class="text-3xl mb-2">⭐</span>
+          <h3 class="font-semibold">Testimonials</h3>
+          <p class="text-sm text-gray-600">Read customer reviews</p>
+        </a>
+        <a href="/service-area/" class="card text-center hover:border-primary-500 border-2 border-transparent">
+          <span class="text-3xl mb-2">📍</span>
+          <h3 class="font-semibold">Service Area</h3>
+          <p class="text-sm text-gray-600">View coverage map</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

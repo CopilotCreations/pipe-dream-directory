@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageSeo } from '../lib/seo';
+
+const seo = getPageSeo('/contact/');
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@seattleplumbingdirectory.com';
+const subject = encodeURIComponent('Seattle Plumbing Directory Inquiry');
+---
+
+<BaseLayout {...seo}>
+  <section class="section">
+    <div class="container-custom max-w-2xl text-center">
+      <h1 class="mb-8">Contact</h1>
+      
+      <div class="card">
+        <p class="text-gray-700 text-lg mb-6">
+          Have a question, suggestion, or want to update a listing? We'd love to hear from you.
+        </p>
+        
+        <a
+          href={`mailto:${contactEmail}?subject=${subject}`}
+          class="btn-primary text-lg px-8 py-3 inline-flex items-center gap-2"
+        >
+          <span>📧</span>
+          Email Us
+        </a>
+        
+        <p class="text-gray-500 mt-6 text-sm">
+          Or reach us directly at: 
+          <a href={`mailto:${contactEmail}`} class="text-primary-600 hover:text-primary-700">
+            {contactEmail}
+          </a>
+        </p>
+      </div>
+
+      <div class="mt-8 text-gray-600">
+        <h2 class="text-xl font-semibold mb-4">What You Can Contact Us About</h2>
+        <ul class="text-left space-y-2 max-w-md mx-auto">
+          <li class="flex items-start gap-2">
+            <span class="text-primary-600">✓</span>
+            <span>Suggest a new plumbing company to add</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-primary-600">✓</span>
+            <span>Report incorrect information</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-primary-600">✓</span>
+            <span>Request updates to existing listings</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-primary-600">✓</span>
+            <span>General questions about the directory</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

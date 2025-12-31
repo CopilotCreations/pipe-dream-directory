@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCompanies } from '../lib/data';
+import { getPageSeo } from '../lib/seo';
+
+const seo = getPageSeo('/testimonials/');
+const companies = getCompanies();
+
+function truncateText(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  return text.slice(0, maxLength) + '…';
+}
+---
+
+<BaseLayout {...seo}>
+  <section class="section">
+    <div class="container-custom">
+      <h1 class="text-center mb-8">Company Testimonials</h1>
+      <p class="text-center text-gray-600 mb-10 max-w-2xl mx-auto">
+        Read testimonials from customers of Seattle plumbing companies. Click to see full reviews.
+      </p>
+
+      <div class="space-y-6">
+        {companies.map((company) => {
+          const hasTestimonials = company.testimonials.length > 0;
+          const firstTestimonial = hasTestimonials ? company.testimonials[0] : null;
+          
+          return (
+            <a
+              href={`/companies/${company.slug}/#testimonials`}
+              class="card block hover:border-primary-500 border-2 border-transparent transition-all"
+            >
+              <div class="flex flex-col md:flex-row md:items-start gap-4">
+                <div class="flex-grow">
+                  <h3 class="font-semibold text-lg text-gray-900 mb-2">
+                    {company.name}
+                  </h3>
+                  {hasTestimonials && firstTestimonial ? (
+                    <blockquote class="text-gray-600 italic">
+                      "{truncateText(firstTestimonial.text, 120)}"
+                      <footer class="text-sm text-gray-500 mt-2 not-italic">
+                        — {firstTestimonial.author}
+                      </footer>
+                    </blockquote>
+                  ) : (
+                    <p class="text-gray-400 text-sm">No testimonials available</p>
+                  )}
+                </div>
+                {hasTestimonials && (
+                  <div class="text-sm text-gray-500 whitespace-nowrap">
+                    {company.testimonials.length} testimonial{company.testimonials.length === 1 ? '' : 's'}
+                  </div>
+                )}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

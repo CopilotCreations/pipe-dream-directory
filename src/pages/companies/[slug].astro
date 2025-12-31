@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import TestimonialList from '../../components/TestimonialList.astro';
+import { getCompanies, getCompanyBySlug } from '../../lib/data';
+import { getCompanySeo, generateLocalBusinessJsonLd } from '../../lib/seo';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const companies = getCompanies();
+  return companies.map((company) => ({
+    params: { slug: company.slug },
+  }));
+};
+
+const { slug } = Astro.params;
+const company = getCompanyBySlug(slug as string);
+
+if (!company) {
+  return Astro.redirect('/404');
+}
+
+const seo = getCompanySeo(company);
+const jsonLd = generateLocalBusinessJsonLd(company);
+---
+
+<BaseLayout {...seo} jsonLd={jsonLd}>
+  <article class="section">
+    <div class="container-custom">
+      <!-- Header -->
+      <div class="mb-8">
+        <nav class="text-sm text-gray-500 mb-4">
+          <a href="/" class="hover:text-primary-600">Home</a>
+          <span class="mx-2">›</span>
+          <a href="/companies/" class="hover:text-primary-600">Companies</a>
+          <span class="mx-2">›</span>
+          <span class="text-gray-700">{company.name}</span>
+        </nav>
+        
+        <h1 class="mb-2">{company.name}</h1>
+        <p class="text-xl text-gray-600">{company.neighborhood}, Seattle</p>
+        
+        {company.rating !== undefined && company.reviewCount !== undefined && (
+          <div class="flex items-center gap-2 mt-3">
+            <div class="flex items-center">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span class={`text-xl ${star <= Math.round(company.rating!) ? 'text-yellow-500' : 'text-gray-300'}`}>
+                  ★
+                </span>
+              ))}
+            </div>
+            <span class="font-semibold">{company.rating.toFixed(1)}</span>
+            <span class="text-gray-500">({company.reviewCount} reviews)</span>
+          </div>
+        )}
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2">
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4">About</h2>
+            <p class="text-gray-700 leading-relaxed">{company.description}</p>
+          </section>
+
+          <section class="mb-8">
+            <h2 class="text-2xl font-semibold mb-4">Services Offered</h2>
+            <ServiceList services={company.servicesOffered} />
+          </section>
+
+          {company.pricingNotes && (
+            <section class="mb-8">
+              <h2 class="text-2xl font-semibold mb-4">Pricing Notes</h2>
+              <p class="text-gray-700">{company.pricingNotes}</p>
+            </section>
+          )}
+
+          <GalleryGrid images={company.galleryImages} companyName={company.name} />
+          
+          <TestimonialList testimonials={company.testimonials} />
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <div class="card sticky top-24">
+            <h2 class="text-xl font-semibold mb-4">Contact Information</h2>
+            
+            <div class="space-y-4">
+              <div>
+                <p class="text-sm text-gray-500">Phone</p>
+                <p class="font-medium">{company.phone}</p>
+              </div>
+              
+              <div>
+                <p class="text-sm text-gray-500">Address</p>
+                <p class="font-medium">
+                  {company.address.street}<br />
+                  {company.address.city}, {company.address.state} {company.address.zip}
+                </p>
+              </div>
+              
+              <div>
+                <p class="text-sm text-gray-500">Hours</p>
+                <p class="font-medium">{company.hours}</p>
+              </div>
+
+              {company.license && (
+                <div>
+                  <p class="text-sm text-gray-500">License</p>
+                  <p class="font-medium">{company.license}</p>
+                </div>
+              )}
+
+              {(company.bonded !== undefined || company.insured !== undefined) && (
+                <div class="flex gap-4">
+                  {company.bonded !== undefined && (
+                    <div>
+                      <p class="text-sm text-gray-500">Bonded</p>
+                      <p class="font-medium">{company.bonded ? 'Yes' : 'No'}</p>
+                    </div>
+                  )}
+                  {company.insured !== undefined && (
+                    <div>
+                      <p class="text-sm text-gray-500">Insured</p>
+                      <p class="font-medium">{company.insured ? 'Yes' : 'No'}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <a
+                href={`tel:${company.phone}`}
+                class="btn-call w-full text-center"
+              >
+                📞 Call Now
+              </a>
+              <a
+                href={company.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary w-full text-center"
+              >
+                🌐 Visit Website
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

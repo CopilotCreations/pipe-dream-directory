@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPageSeo } from '../lib/seo';
+
+const seo = getPageSeo('/service-area/');
+---
+
+<BaseLayout {...seo}>
+  <section class="section">
+    <div class="container-custom">
+      <h1 class="text-center mb-8">Service Area</h1>
+      <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+        Our listed plumbing companies serve the greater Seattle area. 
+        Most companies cover all Seattle neighborhoods and surrounding areas.
+      </p>
+
+      <div class="card max-w-4xl mx-auto">
+        <div class="aspect-video w-full min-h-[420px] rounded-lg overflow-hidden">
+          <iframe
+            title="Seattle Service Area Map"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.4591%2C47.4978%2C-122.2354%2C47.7340&layer=mapnik&marker=47.6062%2C-122.3321"
+            width="100%"
+            height="100%"
+            style="border:0; min-height: 420px;"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="text-sm text-gray-500 mt-4 text-center">
+          <a
+            href="https://www.openstreetmap.org/#map=12/47.6062/-122.3321"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-primary-600 hover:text-primary-700"
+          >
+            View larger map
+          </a>
+        </p>
+      </div>
+
+      <div class="mt-8 max-w-2xl mx-auto">
+        <h2 class="text-2xl font-semibold text-center mb-4">Neighborhoods Covered</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
+          {[
+            'Downtown',
+            'Capitol Hill',
+            'Queen Anne',
+            'Ballard',
+            'Fremont',
+            'Wallingford',
+            'University District',
+            'Ravenna',
+            'Green Lake',
+            'Magnolia',
+            'West Seattle',
+            'Columbia City',
+            'Beacon Hill',
+            'Georgetown',
+            'SoDo',
+            'Northgate',
+          ].map((neighborhood) => (
+            <span class="px-3 py-2 bg-gray-100 rounded text-sm text-gray-700">
+              {neighborhood}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
